@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="네거티브 로또 자동 생성기 - 제외할 번호를 선택하고 나머지에서 로또 번호를 자동 생성합니다.">
+    <meta property="og:title" content="네거티브 로또 자동 생성기">
+    <meta property="og:description" content="원치 않는 번호를 제외하고 로또 번호를 자동으로 생성하세요!">
+    <meta property="og:type" content="website">
+    <title>네거티브 로또 자동 생성기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-icon">🎰</div>
+            <h1>네거티브 로또 생성기</h1>
+            <p class="header-subtitle">제외할 번호를 선택하고, 나머지에서 행운의 번호를 뽑으세요!</p>
+        </header>
+
+        <!-- Exclude Number Selection Panel -->
+        <section class="panel exclude-panel" aria-label="제외 번호 선택">
+            <div class="panel-header">
+                <h2>🚫 제외할 번호 선택</h2>
+                <button id="btn-clear-exclude" class="btn-text" title="제외 번호 초기화">초기화</button>
+            </div>
+            <div class="panel-body">
+                <div id="number-grid" class="number-grid" role="grid" aria-label="로또 번호 그리드">
+                    <!-- 45 number cells rendered by JS -->
+                </div>
+                <div class="status-bar">
+                    <span class="status-excluded">제외: <strong id="excluded-count">0</strong>개</span>
+                    <span class="status-divider">|</span>
+                    <span class="status-remaining">남은 번호: <strong id="remaining-count">45</strong>개</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Generation Settings -->
+        <section class="panel settings-panel" aria-label="생성 설정">
+            <div class="panel-header">
+                <h2>⚙️ 생성 설정</h2>
+            </div>
+            <div class="panel-body settings-body">
+                <div class="game-count-control">
+                    <label for="game-count">게임 수</label>
+                    <div class="counter-group">
+                        <button id="btn-decrease" class="btn-counter" aria-label="게임 수 감소">−</button>
+                        <input type="number" id="game-count" class="game-count-input" value="5" min="1" max="10" readonly>
+                        <button id="btn-increase" class="btn-counter" aria-label="게임 수 증가">+</button>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-generate" class="btn-primary">
+                        <span class="btn-icon">🎲</span>
+                        <span>번호 생성</span>
+                    </button>
+                    <button id="btn-reset" class="btn-secondary">
+                        <span class="btn-icon">🔄</span>
+                        <span>전체 초기화</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section id="results-section" class="panel results-panel hidden" aria-label="생성 결과">
+            <div class="panel-header">
+                <h2>🎯 생성 결과</h2>
+                <button id="btn-copy" class="btn-text" title="결과 복사">📋 복사</button>
+            </div>
+            <div class="panel-body">
+                <div id="results-container" class="results-container">
+                    <!-- Results rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast notification -->
+        <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2026 Negative Lotto Generator</p>
+        </footer>
+    </div>
+
+    <script src="js/generator.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
